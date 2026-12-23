@@ -1,0 +1,6 @@
+{
+  "name": "elif-profil-sahnesi",
+  "private": true,
+  "type": "module",
+  "scripts": { "uret": "node uret.js" }
+}
