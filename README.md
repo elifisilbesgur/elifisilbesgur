@@ -17,6 +17,14 @@ Sahnelerini kodla çizdiğim piksel dünyalar ve küçük, keyifli uygulamalar y
 
 <table>
 <tr>
+<td colspan="3" valign="top">
+<a href="https://staj-otomasyonu.vercel.app"><img src="assets/staj.gif" width="100%" alt="Staj formu doluyor, 25 kural tek tek işaretleniyor ve forma ONAY mührü basılıyor"></a>
+<h3><a href="https://github.com/elifisilbesgur/staj-otomasyonu">BAÜN Staj Yönetim Sistemi</a> <sup>yeni</sup></h3>
+Bölümümüzün staj sürecini başvurudan teslime yöneten sistem. Öğrenci bilgilerini bir kez yazar, formlar dolu iner. Yüklenen formda 25 kural, imza ve kaşe kontrol edilir; staj günleri tatiller düşülerek hesaplanır. Komisyon yalnızca tamamlanmış başvurulara bakar.
+<br><br><a href="https://staj-otomasyonu.vercel.app"><b>Canlı site →</b></a> &nbsp;·&nbsp; <sub>FastAPI · React · TypeScript · PostgreSQL · Docker</sub>
+</td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="https://github.com/elifisilbesgur/lumanote"><img src="assets/lumanote.gif" width="100%" alt="Sayaç indikçe büyüyen piksel çiçek ve Luma tavşanı"></a>
 <h3><a href="https://github.com/elifisilbesgur/lumanote">LumaNote</a></h3>
@@ -57,8 +65,6 @@ Başvurudan jüriye bir oyun kampının tamamını yöneten platform.
 </td>
 </tr>
 </table>
-
-🛠️ **Şu an:** bölümümüzün staj süreci için [staj-otomasyonu](https://github.com/elifisilbesgur/staj-otomasyonu) üzerinde çalışıyorum.
 
 <div align="center">
 <br>

@@ -1,6 +1,6 @@
 // PROJE KARTLARI: her projenin küçük, hareketli sahnesi. 120×68 piksel, 5 saniye.
 import { Tuval, DIS, IC, PARLAK, rastgele } from './motor.js';
-import { TAVSAN, TAVSAN_RENK, KEDI, KEDI_RENK, kapibara, yazi, cicek } from './karakterler.js';
+import { TAVSAN, TAVSAN_RENK, KEDI, KEDI_RENK, kapibara, yazi, cicek, buyukYazi } from './karakterler.js';
 import { ILCELER, ALANLAR } from './bursa.js';
 
 export const KART_EN = 120, KART_BOY = 68, KART_SURE = 5, KART_HIZ = 10;
@@ -175,3 +175,82 @@ function bursa(t) {
 }
 
 export const KARTLAR = { lumanote, lumaraf, kapibara: kapibaraUcusu, sonicore, gamejam, bursa };
+
+// STAJ YÖNETİM SİSTEMİ: geniş, öne çıkan kart. Form dolar, 25 kural işaretlenir, ONAY mührü basılır.
+export const GENIS_EN = 240;
+function staj(t) {
+  const T = new Tuval(GENIS_EN, KART_BOY), d = (t / 6) % 1, k = Math.round(t * KART_HIZ);
+  const ara = (a, b) => Math.min(1, Math.max(0, (d - a) / (b - a)));
+  T.simdiki = PARLAK;
+  ['#24166a', '#2c1b7c', '#35208e', '#3f26a0'].forEach((c, i) => T.kutu(0, i * 17, GENIS_EN, 18, c));
+  // Arka plandaki bina çizgileri ve nabız atan noktalar (uygulamanın giriş ekranındaki gibi)
+  for (let i = 0; i < 70; i++) { T.kutu(150 + i, 40 - i * 0.5, 1, 1, '#5b45c9'); T.kutu(150 + i, 40 + i * 0.25, 1, 1, '#5b45c9'); }
+  for (let x = 160; x < 216; x += 9) T.kutu(x, 36 - (x - 150) * 0.5 + 6, 1, 40, '#4a36b5');
+  [[22, 10], [146, 8], [228, 20], [138, 58], [60, 62]].forEach(([x, y], i) => {
+    const p = Math.sin(d * TAM * 2 + i * 1.7) > 0.3;
+    T.kutu(x, y, 2, 2, ['#c9b8ff', '#ffcf70', '#8fe0ff', '#f4a7c3', '#c9b8ff'][i]); if (p) T.kutu(x - 1, y - 1, 4, 4, '#c9b8ff', 0.25);
+  });
+
+  // Takvim: staj günleri sayılır (20 iş günü)
+  T.kutu(14, 15, 34, 36, '#1b1250', 0.35);
+  T.kutu(12, 12, 34, 36, '#ffffff'); T.kutu(12, 12, 34, 10, '#6d4cf0'); T.kutu(12, 21, 34, 1, '#4b31c9');
+  T.kutu(18, 9, 2, 6, '#f4a7c3'); T.kutu(38, 9, 2, 6, '#f4a7c3');
+  buyukYazi(T, 'TEMMUZ', 15, 15, '#ffffff');
+  const gun = Math.max(1, Math.min(20, Math.ceil(ara(0.08, 0.62) * 20)));
+  yazi(T, String(gun).padStart(2, '0'), 23, 28, '#2a1a6e');
+  for (let i = 0; i < 20; i++) T.kutu(15 + (i % 10) * 3, 38 + Math.floor(i / 10) * 4, 2, 2, i < gun ? '#7cc29a' : '#ded6fb');
+
+  // Form kâğıdı
+  const kay = Math.round((1 - ara(0, 0.1)) * 70 + ara(0.92, 1) * 70);
+  const fx = 66, fy = 5 + kay;
+  T.kutu(fx + 3, fy + 3, 56, 62, '#1b1250', 0.35);
+  T.kutu(fx, fy, 56, 62, '#fbfaff'); T.kutu(fx, fy, 56, 1, '#ffffff');
+  buyukYazi(T, 'EK-1', fx + 4, fy + 4, '#5b3df5'); T.kutu(fx + 4, fy + 11, 48, 1, '#d9d2fb');
+  // Alanlar yazılarak dolar
+  [[40], [30], [36], [24]].forEach(([w], i) => {
+    const y = fy + 15 + i * 6;
+    T.kutu(fx + 4, y, 8, 1, '#b7acdf'); T.kutu(fx + 14, y + 2, 38, 1, '#ece8fb');
+    const dolu = Math.round(ara(0.1 + i * 0.06, 0.16 + i * 0.06) * (w - 8));
+    T.kutu(fx + 14, y, dolu, 2, '#3a2a86');
+  });
+  // 25 kural: kutular sırayla yeşil işaret alır
+  const isaretli = Math.floor(ara(0.36, 0.62) * 25);
+  for (let i = 0; i < 25; i++) {
+    const x = fx + 5 + (i % 5) * 9, y = fy + 40 + Math.floor(i / 5) * 4;
+    T.kutu(x, y, 3, 3, i < isaretli ? '#3fbf7f' : '#e4def9');
+    if (i === isaretli && d < 0.62) T.kutu(x - 1, y - 1, 5, 5, '#ffcf70', 0.6);
+  }
+  // Mühür
+  const in_ = ara(0.62, 0.7), vurdu = d >= 0.7 && d < 0.92;
+  if (vurdu) {
+    const sx = fx + 14, sy = fy + 25;
+    T.kutu(sx, sy, 29, 11, '#e0407a'); T.kutu(sx + 1, sy + 1, 27, 9, '#fbfaff'); T.kutu(sx + 2, sy + 2, 25, 7, '#e0407a');
+    buyukYazi(T, 'ONAY', sx + 5, sy + 3, '#fbfaff');
+  }
+  if (d >= 0.6 && d < 0.78) {
+    const my = Math.round(-30 + in_ * 50 - (d > 0.7 ? (d - 0.7) * 300 : 0)) + fy;
+    const mx = fx + 18;
+    T.kutu(mx + 7, my - 12, 7, 10, '#7a5238'); T.kutu(mx + 5, my - 14, 11, 3, '#a87550');
+    T.kutu(mx, my - 2, 21, 4, '#5b3df5'); T.kutu(mx + 1, my + 2, 19, 2, '#e0407a');
+  }
+  if (d >= 0.7 && d < 0.76) for (let i = 0; i < 6; i++) { const a = (i / 6) * TAM; T.kutu(fx + 28 + Math.cos(a) * 22, fy + 30 + Math.sin(a) * 14, 2, 2, '#ffcf70'); }
+
+  // Çanta ve uçuşan kartlar
+  const zip = Math.round(Math.sin(d * TAM * 2) * 2);
+  T.kutu(160, 52, 34, 3, '#1b1250', 0.35);
+  T.kutu(171, 22 + zip, 12, 3, '#4b31c9'); T.kutu(171, 22 + zip, 12, 1, '#7b5cff'); T.kutu(173, 24 + zip, 8, 2, '#2c1b7c');
+  T.kutu(160, 26 + zip, 34, 22, '#6d4cf0'); T.kutu(160, 26 + zip, 34, 3, '#8f74ff'); T.kutu(160, 36 + zip, 34, 1, '#4b31c9'); T.kutu(174, 34 + zip, 6, 4, '#ff9a3c');
+  [[150, 18, '#f4a7c3', 0], [198, 14, '#3fbfb0', 1], [202, 42, '#5aa9ff', 2]].forEach(([x, y, c, i]) => {
+    const s = Math.round(Math.sin(d * TAM * 2 + i * 2) * 2);
+    T.kutu(x, y + s, 10, 8, c); T.kutu(x + 2, y + 2 + s, 6, 1, '#ffffff'); T.kutu(x + 2, y + 4 + s, 4, 1, '#ffffff');
+  });
+  buyukYazi(T, '20', 205, 44 + Math.round(Math.sin(d * TAM * 2 + 4) * 2), '#ffffff');
+
+  // Zil: onaydan sonra çalar
+  const cal = d >= 0.72 && d < 0.92;
+  const sal = cal ? [0, 1, 0, -1][k % 4] : 0;
+  T.resim(['..#..', '.###.', '.###.', '.###.', '#####', '..#..'], 222 + sal, 6, { '#': cal ? '#ffcf70' : '#8f7fd0' });
+  if (cal) { T.kutu(226 + sal, 4, 4, 4, '#e0407a'); T.kutu(227 + sal, 5, 2, 2, '#ffffff'); }
+  return T.bitir([[1, 1, 1], [1, 1, 1]]);
+}
+KARTLAR.staj = staj;

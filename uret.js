@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { gifYap } from './cizim/gif.js';
 import { sahneCiz, EN, BOY, SURE, HIZ } from './cizim/sahne.js';
-import { KARTLAR, KART_EN, KART_BOY, KART_SURE, KART_HIZ } from './cizim/kartlar.js';
+import { KARTLAR, KART_EN, KART_BOY, KART_SURE, KART_HIZ, GENIS_EN } from './cizim/kartlar.js';
 
 const istek = process.argv[2];
 mkdirSync('assets', { recursive: true });
@@ -17,4 +17,7 @@ function yaz(ad, ciz, en, boy, sure, hiz, kat) {
 }
 
 yaz('sahne', sahneCiz, EN, BOY, SURE, HIZ, 4);
-for (const [ad, ciz] of Object.entries(KARTLAR)) yaz(ad, ciz, KART_EN, KART_BOY, KART_SURE, KART_HIZ, 4);
+for (const [ad, ciz] of Object.entries(KARTLAR)) {
+  const genis = ad === 'staj';
+  yaz(ad, ciz, genis ? GENIS_EN : KART_EN, KART_BOY, genis ? 6 : KART_SURE, KART_HIZ, 4);
+}

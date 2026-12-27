@@ -12,7 +12,7 @@ Node dışında kurulacak bir şey yok.
 | `motor.js` | Tuval, dikdörtgen, resim ve ışık hesabı |
 | `karakterler.js` | Elif, Luma tavşanı, kapibara, kedi, çiçek ve yazılar |
 | `sahne.js` | Büyük sahne: gökyüzü, bahçe, ev, atari |
-| `kartlar.js` | Altı proje kartı |
+| `kartlar.js` | Proje kartları (staj kartı geniş, 240×68) |
 | `gif.js` | Kareleri GIF dosyasına çevirir |
 
 ## Mantık
